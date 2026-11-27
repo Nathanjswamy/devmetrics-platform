@@ -13,11 +13,10 @@ export class IntegrationsService {
     const clientId = process.env.GITHUB_CLIENT_ID;
     
     const isProd = process.env.NODE_ENV === 'production';
-    const defaultApiUrl = isProd 
-      ? 'https://devmetrics-platform-production.up.railway.app' 
-      : 'http://localhost:4000';
-    
-    const apiUrl = process.env.API_URL || defaultApiUrl;
+    const apiUrl = process.env.API_URL || (isProd ? undefined : 'http://localhost:4000');
+    if (!apiUrl) {
+      throw new Error('API_URL is not configured');
+    }
     const redirectUri = encodeURIComponent(`${apiUrl}/api/v1/integrations/github/callback`);
     
     // Generate Signed State to prevent CSRF

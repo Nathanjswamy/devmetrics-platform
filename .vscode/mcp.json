@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"my-mcp-server-e1c53f45": {
+			"url": "https://mcp.render.com/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

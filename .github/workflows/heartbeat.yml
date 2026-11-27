@@ -1,0 +1,23 @@
+name: Render heartbeat
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Render API health
+        env:
+          API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$API_URL" ]]; then
+            echo "NEXT_PUBLIC_API_URL secret is not configured."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 "${API_URL%/}/api/v1/health"

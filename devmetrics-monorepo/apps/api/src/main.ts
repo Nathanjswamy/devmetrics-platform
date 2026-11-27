@@ -7,7 +7,7 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { cors: true });
 
-  // Enable graceful shutdown for containerized environments (Railway, Docker)
+  // Enable graceful shutdown for hosted environments.
   app.enableShutdownHooks();
 
   const httpAdapterHost = app.get(HttpAdapterHost);

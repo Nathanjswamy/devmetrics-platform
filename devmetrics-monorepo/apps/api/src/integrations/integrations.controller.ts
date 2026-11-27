@@ -25,13 +25,12 @@ export class IntegrationsController {
       return res.redirect(`${frontendUrl}/integrations/github?success=true`);
     } catch (error: any) {
       console.error('OAuth callback failed', error);
-      const isProd = process.env.NODE_ENV === 'production';
-      const defaultFrontendUrl = isProd 
-        ? 'https://devmetrics-platform-production.up.railway.app' 
-        : 'http://localhost:3000';
-      const frontendUrl = process.env.FRONTEND_URL || defaultFrontendUrl;
+      const frontendUrl = process.env.FRONTEND_URL;
+      if (!frontendUrl && process.env.NODE_ENV === 'production') {
+        return res.status(500).send('FRONTEND_URL is not configured');
+      }
       
-      return res.redirect(`${frontendUrl}/integrations/github?error=oauth_failed`);
+      return res.redirect(`${frontendUrl || 'http://localhost:3000'}/integrations/github?error=oauth_failed`);
     }
   }
 
